@@ -31,8 +31,9 @@ require_once("script/load_phalcon.php");
 
 use OPNsense\Firewall\Util;
 use OPNsense\Routing\Gateways;
+use OPNsense\Routing\GatewayGroups;
 
-$mdl = (new Gateways());
+$mdl = new Gateways();
 $gateways = $mdl->gatewaysIndexedByName(true, true, true);
 
 $ret = [];
@@ -53,7 +54,8 @@ if (isset($opts['h'])) {
     echo "\t-g add gateway groups\n";
 } else {
     if (isset($opts['g'])) {
-        foreach ($mdl->getGroupNames() as $name) {
+        $groups = new GatewayGroups();
+        foreach ($groups->getGroupNames() as $name) {
             $ret[$name] = $name;
         }
     }
