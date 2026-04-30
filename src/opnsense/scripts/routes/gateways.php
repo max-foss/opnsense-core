@@ -54,8 +54,7 @@ if (isset($opts['h'])) {
     echo "\t-g add gateway groups\n";
 } else {
     if (isset($opts['g'])) {
-        $groups = new GatewayGroups();
-        foreach ($groups->getGroupNames() as $name) {
+        foreach ((new GatewayGroups())->getGroupNames() as $name) {
             $ret[$name] = $name;
         }
     }
