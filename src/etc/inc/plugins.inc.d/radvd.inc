@@ -194,8 +194,12 @@ function radvd_configure_do($verbose = false, $ignorelist = [])
         $radvdconf .= "# Generated RADVD config for manual assignment on {$dhcpv6if}\n";
         $radvdconf .= "interface {$device} {\n";
         $radvdconf .= "    AdvSendAdvert on;\n";
-        $radvdconf .= "    MinRtrAdvInterval {$entry->MinRtrAdvInterval->getValue()};\n";
-        $radvdconf .= "    MaxRtrAdvInterval {$entry->MaxRtrAdvInterval->getValue()};\n";
+        if (!$entry->MinRtrAdvInterval->isEmpty()) {
+            $radvdconf .= "    MinRtrAdvInterval {$entry->MinRtrAdvInterval->getValue()};\n";
+        }
+        if (!$entry->MaxRtrAdvInterval->isEmpty()) {
+            $radvdconf .= "    MaxRtrAdvInterval {$entry->MaxRtrAdvInterval->getValue()};\n";
+        }
         if ($entry->AdvDefaultLifetime->isSet()) {
             $radvdconf .= "    AdvDefaultLifetime {$entry->AdvDefaultLifetime->getValue()};\n";
         }

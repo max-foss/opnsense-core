@@ -1,6 +1,6 @@
 <model>
     <mount>//OPNsense/radvd</mount>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <description>Radvd configuration</description>
     <items>
         <entries type="ArrayField">
@@ -70,14 +70,10 @@
                 <Default>1</Default>
             </dns>
             <MinRtrAdvInterval type="IntegerField">
-                <Default>200</Default>
-                <Required>Y</Required>
                 <MinimumValue>3</MinimumValue>
                 <ValidationMessage>Value cannot be less than 3 seconds.</ValidationMessage>
             </MinRtrAdvInterval>
             <MaxRtrAdvInterval type="IntegerField">
-                <Default>600</Default>
-                <Required>Y</Required>
                 <MinimumValue>4</MinimumValue>
                 <MaximumValue>1800</MaximumValue>
                 <ValidationMessage>Maximum interval must be between 4 and 1800 seconds.</ValidationMessage>

@@ -40,13 +40,15 @@
         <id>entries.MinRtrAdvInterval</id>
         <label>Minimum interval</label>
         <type>text</type>
-        <help>The minimum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds.</help>
+        <hint>198</hint>
+        <help>The minimum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds. Leave empty for radvd default behaviour.</help>
     </field>
     <field>
         <id>entries.MaxRtrAdvInterval</id>
         <label>Maximum interval</label>
         <type>text</type>
-        <help>The maximum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds.</help>
+        <hint>600</hint>
+        <help>The maximum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds. Leave empty for radvd default behaviour.</help>
     </field>
     <field>
         <id>entries.AdvDefaultPreference</id>
