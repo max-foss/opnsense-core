@@ -649,7 +649,7 @@ $.fn.SimpleActionButton = function (params) {
 
         $(document).on("settings-changed", function () {
             $('#change_message_base_form').show().parent('.alert').addClass('alert-info').removeClass('content-box');
-        })
+        });
 
         this_button.on('click', function () {
             const icon = this_button.find('.reload_progress');

@@ -2054,7 +2054,13 @@ class UIBootgrid {
     * animate alert when saved
     */
     showSaveAlert() {
-        $(document).trigger("settings-changed");
+        let editAlert = this.$compatElement.attr('data-editAlert');
+        if (editAlert !== undefined) {
+            // XXX backwards compatibility
+            $("#" + editAlert).show().parent('.alert').addClass('alert-info').removeClass('content-box');
+        } else {
+            $(document).trigger("settings-changed");
+        }
     }
 
     /**
