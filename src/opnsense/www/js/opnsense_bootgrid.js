@@ -2059,7 +2059,11 @@ class UIBootgrid {
         // XXX backwards compatibility
         let editAlert = this.$compatElement.attr('data-editAlert');
         if (editAlert !== undefined) {
-            $("#" + editAlert).show().parent('.alert').addClass('alert-info').removeClass('content-box');
+            $("#" + editAlert).slideDown(1000, function () {
+                setTimeout(function () {
+                    $("#" + editAlert).not(":animated").slideUp(2000);
+                }, 2000);
+            });
         }
     }
 
