@@ -197,6 +197,15 @@
     max-width: 500px;
     text-align: left;
   }
+  @media (min-width: 992px) {
+    .left-col {
+      padding-right: 0;
+      border-right: 1px solid #E5E5E5; # XXX hardcoded
+    }
+    .right-col {
+      padding-left: 0;
+    }
+}
 </style>
 
 <ul class="nav nav-tabs" data-tabs="tabs" id="maintabs">
@@ -268,10 +277,10 @@
       </table>
     </div>
 </div>
-<div id="connection_details" class="tab-content content-box __mt" style="display: none;">
-    <div class="tab-pane fade in edit_connection">
+<div id="connection_details" class="tab-content" style="display: none;">
+    <div class="content-box tab-pane fade in edit_connection __mt">
           <div class="row">
-            <div class="col-xs-12 col-md-6 table-responsive">
+            <div class="col-xs-12 col-md-6 table-responsive left-col">
               <table class="table table-striped table-condensed" style="table-layout: fixed; width: 100%;">
                 <tr><td><h3>{{ lang._('Local Authentication')}}</h3></td>
                 <tr><td>
@@ -300,7 +309,7 @@
                 </td></tr>
               </table>
             </div>
-            <div class="col-xs-12 col-md-6 table-responsive">
+            <div class="col-xs-12 col-md-6 table-responsive right-col">
               <table class="table table-striped table-condensed" style="table-layout: fixed; width: 100%;">
                 <tr><td><h3>{{ lang._('Remote Authentication')}}</h3></td>
                 <tr><td>
@@ -330,8 +339,10 @@
               </table>
             </div>
           </div>
+    </div>
+    <div class="content-box tab-pane fade in edit_connection __mt">
           <div class="row">
-            <div class="col-xs-12" table-responsive">
+            <div class="col-xs-12 table-responsive">
               <table class="table table-striped table-condensed" style="table-layout: fixed; width: 100%;">
                 <tr><td><h3>{{ lang._('Children')}}</h3></td>
                 <tr><td>
