@@ -35,6 +35,18 @@
             toggle:'/api/radvd/settings/toggle_entry/'
         });
 
+        const updateMinIntervalHint = function() {
+            const form = $("#frm_{{ formGridEntry['edit_dialog_id'] }}");
+            // Replicates radvd DFLT_MaxRtrAdvInterval exactly.
+            const raMaxDefault = 600;
+            const raMax = parseInt(form.find("[id='entries.MaxRtrAdvInterval']").val(), 10) || raMaxDefault;
+            // Replicates radvd DFLT_MinRtrAdvInterval(): 0.33 * MaxRtrAdvInterval exactly.
+            form.find("[id='entries.MinRtrAdvInterval']").attr("placeholder", Math.floor(0.33 * raMax));
+        };
+
+        $("#{{ formGridEntry['edit_dialog_id'] }}").on('opnsense_bootgrid_mapped', updateMinIntervalHint);
+        $("#frm_{{ formGridEntry['edit_dialog_id'] }} [id='entries.MaxRtrAdvInterval']").on('input change', updateMinIntervalHint);
+
         $("#reconfigureAct").SimpleActionButton();
 
         updateServiceControlUI('radvd');

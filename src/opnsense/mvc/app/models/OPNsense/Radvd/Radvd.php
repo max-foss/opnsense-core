@@ -86,19 +86,22 @@ class Radvd extends BaseModel
                 }
             }
 
-            $raMax = $entry->MaxRtrAdvInterval->asInt();
-            if (
-                $raMax < $entry->MaxRtrAdvInterval->getMinimumvalue() ||
-                $raMax > $entry->MaxRtrAdvInterval->getMaximumvalue()
-            ) {
-                /* skip extra validations on MaxRtrAdvInterval when not valid */
-                continue;
+            $raMax = 600;
+            if (!$entry->MaxRtrAdvInterval->isEmpty()) {
+                $raMax = $entry->MaxRtrAdvInterval->asInt();
+                if (
+                    $raMax < $entry->MaxRtrAdvInterval->getMinimumvalue() ||
+                    $raMax > $entry->MaxRtrAdvInterval->getMaximumvalue()
+                ) {
+                    /* skip extra validations on MaxRtrAdvInterval when not valid */
+                    continue;
+                }
             }
 
             $raMin = $entry->MinRtrAdvInterval->asInt();
             $raMinAllowed = (int)floor($raMax * 0.75);
 
-            if ($raMin > $raMinAllowed) {
+            if (!$entry->MinRtrAdvInterval->isEmpty() && $raMin > $raMinAllowed) {
                 $messages->appendMessage(
                     new Message(
                         sprintf(
