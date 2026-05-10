@@ -21,6 +21,16 @@
         <help>Choose the interface that should send Router Advertisements.</help>
     </field>
     <field>
+        <id>entries.deprecateStalePrefixes</id>
+        <label>Deprecate stale prefixes</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+        <help>Advertise previously delegated DHCPv6-PD track6 prefixes with zero lifetimes after they disappear (RFC 9096).</help>
+        <grid_view>
+            <visible>false</visible>
+        </grid_view>
+    </field>
+    <field>
         <id>entries.Base6Interface</id>
         <label>Constructor</label>
         <type>dropdown</type>
@@ -40,13 +50,15 @@
         <id>entries.MinRtrAdvInterval</id>
         <label>Minimum interval</label>
         <type>text</type>
-        <help>The minimum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds.</help>
+        <hint>198</hint>
+        <help>The minimum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds. Leave empty for radvd default behaviour.</help>
     </field>
     <field>
         <id>entries.MaxRtrAdvInterval</id>
         <label>Maximum interval</label>
         <type>text</type>
-        <help>The maximum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds.</help>
+        <hint>600</hint>
+        <help>The maximum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds. Leave empty for radvd default behaviour.</help>
     </field>
     <field>
         <id>entries.AdvDefaultPreference</id>
@@ -161,7 +173,7 @@
         <type>select_multiple</type>
         <style>tokenize</style>
         <allownew>true</allownew>
-        <help>The default is to use this interface IP address with an enabled DNS service or the configured global DNS servers. You may specify up to three explict servers here instead.</help>
+        <help>The default is to use this interface IP address with an enabled DNS service or the configured global DNS servers. You may specify up to three explicit servers here instead.</help>
         <grid_view>
             <visible>false</visible>
         </grid_view>
@@ -170,7 +182,8 @@
         <id>entries.AdvRDNSSLifetime</id>
         <label>Recursive DNS Servers Lifetime</label>
         <type>text</type>
-        <help>Lifetime in seconds for advertised recursive DNS servers.</help>
+        <hint>infinity</hint>
+        <help>Lifetime in seconds for advertised recursive DNS servers. Use infinity for an infinite lifetime.</help>
         <advanced>true</advanced>
         <grid_view>
             <visible>false</visible>
@@ -182,7 +195,7 @@
         <type>select_multiple</type>
         <style>tokenize</style>
         <allownew>true</allownew>
-        <help>The default is to use the domain name of this system as the DNSSL option. You may specify explicit domains here instead.</help>
+        <help>The default is to use the domain name of this system as the DNSSL option. You may specify explicit domains here instead, or enter -1 to suppress DNSSL.</help>
         <grid_view>
             <visible>false</visible>
         </grid_view>
@@ -191,7 +204,8 @@
         <id>entries.AdvDNSSLLifetime</id>
         <label>DNS Search List Lifetime</label>
         <type>text</type>
-        <help>Lifetime in seconds for advertised DNS search domains.</help>
+        <hint>-1</hint>
+        <help>Lifetime in seconds for advertised DNS search domains. Enter -1 to suppress DNSSL.</help>
         <advanced>true</advanced>
         <grid_view>
             <visible>false</visible>

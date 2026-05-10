@@ -42,7 +42,26 @@ class Radvd extends BaseModel
      */
     public function performValidation($validateFullModel = false)
     {
+        $dnssl_disable_values = [];
+        foreach ($this->entries->iterateItems() as $entry) {
+            $dnssl_values = $entry->DNSSL->getValues();
+            $dnssl_domains = array_values(array_filter($dnssl_values, function ($value) {
+                return trim($value) !== '-1';
+            }));
+
+            if (count($dnssl_values) != count($dnssl_domains)) {
+                $dnssl_disable_values[$entry->__reference] = $dnssl_values;
+                $entry->DNSSL->setValues($dnssl_domains);
+            }
+        }
+
         $messages = parent::performValidation($validateFullModel);
+
+        foreach ($this->entries->iterateItems() as $entry) {
+            if (isset($dnssl_disable_values[$entry->__reference])) {
+                $entry->DNSSL->setValues($dnssl_disable_values[$entry->__reference]);
+            }
+        }
 
         foreach ($this->entries->iterateItems() as $entry) {
             if (!$validateFullModel && !$entry->isFieldChanged()) {
@@ -86,19 +105,47 @@ class Radvd extends BaseModel
                 }
             }
 
-            $raMax = $entry->MaxRtrAdvInterval->asInt();
-            if (
-                $raMax < $entry->MaxRtrAdvInterval->getMinimumvalue() ||
-                $raMax > $entry->MaxRtrAdvInterval->getMaximumvalue()
-            ) {
-                /* skip extra validations on MaxRtrAdvInterval when not valid */
-                continue;
+            if (!$entry->AdvDNSSLLifetime->isEmpty() && preg_match('/^-?0+$/', trim($entry->AdvDNSSLLifetime->getValue()))) {
+                $messages->appendMessage(
+                    new Message(
+                        gettext('Value must be -1 or between 1 and 4294967295.'),
+                        $key . '.AdvDNSSLLifetime'
+                    )
+                );
+            }
+
+            if (!$entry->AdvRDNSSLifetime->isEmpty()) {
+                $rdnssLifetime = trim($entry->AdvRDNSSLifetime->getValue());
+                $rdnssLifetimeLower = strtolower($rdnssLifetime);
+                if (
+                    !in_array($rdnssLifetimeLower, ['infinite', 'infinity']) &&
+                    (!ctype_digit($rdnssLifetime) || (int)$rdnssLifetime < 1 || (int)$rdnssLifetime > 4294967295)
+                ) {
+                    $messages->appendMessage(
+                        new Message(
+                            gettext('Value must be infinity or between 1 and 4294967295.'),
+                            $key . '.AdvRDNSSLifetime'
+                        )
+                    );
+                }
+            }
+
+            $raMax = 600;
+            if (!$entry->MaxRtrAdvInterval->isEmpty()) {
+                $raMax = $entry->MaxRtrAdvInterval->asInt();
+                if (
+                    $raMax < $entry->MaxRtrAdvInterval->getMinimumvalue() ||
+                    $raMax > $entry->MaxRtrAdvInterval->getMaximumvalue()
+                ) {
+                    /* skip extra validations on MaxRtrAdvInterval when not valid */
+                    continue;
+                }
             }
 
             $raMin = $entry->MinRtrAdvInterval->asInt();
             $raMinAllowed = (int)floor($raMax * 0.75);
 
-            if ($raMin > $raMinAllowed) {
+            if (!$entry->MinRtrAdvInterval->isEmpty() && $raMin > $raMinAllowed) {
                 $messages->appendMessage(
                     new Message(
                         sprintf(
